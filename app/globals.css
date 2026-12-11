@@ -5,3 +5,14 @@
 @media(max-width:390px){.top-meta{letter-spacing:0}.hero h1{font-size:53px}.search-note{font-size:9px}.report-toolbar{align-items:flex-start;flex-direction:column}.download-btn{align-self:flex-end}.report-tag{display:none}}
 
 .x-brand-icon{width:14px;height:14px;fill:currentColor;display:block}
+
+/* Token artwork: both the hero feature and report identity use the analyzed token logo. */
+.token-logo{position:relative;display:grid;place-items:center;overflow:hidden;background:#dce7d9;color:#66824e;font-weight:800;flex:none}
+.token-logo span{font-size:inherit;line-height:1}
+.token-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e6eee4}
+.hero-token-logo{width:230px;height:230px;border-radius:18px;font-size:88px;box-shadow:0 22px 45px #263b2d2b;transform:rotate(-3deg)}
+.hero-token-placeholder{width:230px;height:230px;border-radius:18px;background:#dce7d9;color:#6f8c4d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 22px 45px #263b2d2b;transform:rotate(-3deg)}
+.hero-token-placeholder span{font-size:100px;line-height:1}.hero-token-placeholder small{font:9px 'DM Mono',monospace;letter-spacing:.16em}
+.token-icon{width:43px;height:43px;border-radius:12px;font-size:18px}
+@media(max-width:900px){.hero-token-logo,.hero-token-placeholder{width:200px;height:200px}.hero-token-placeholder span{font-size:85px}}
+@media(max-width:650px){.hero-token-logo,.hero-token-placeholder{width:160px;height:160px}.hero-token-placeholder span{font-size:68px}}
