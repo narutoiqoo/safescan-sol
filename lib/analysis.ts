@@ -15,6 +15,18 @@ const num = (v: unknown): number | null => {
 const first = (...values: unknown[]) => values.find(v => v !== null && v !== undefined && v !== '');
 const attrs = (x: any) => x?.attributes ?? x ?? {};
 const usd = (v: number | null) => v === null ? null : v;
+const imageUrl = (...values: any[]): string | null => {
+  for (const value of values) {
+    if (typeof value === 'string' && /^https?:\/\//i.test(value)) return value;
+    if (value && typeof value === 'object') {
+      for (const key of ['url','src','thumb','small','large','original','image_url']) {
+        const nested = value[key];
+        if (typeof nested === 'string' && /^https?:\/\//i.test(nested)) return nested;
+      }
+    }
+  }
+  return null;
+};
 
 export function buildReport(address: string, tokenRaw: any, poolsRaw: any, holdersRaw: any, infoRaw: any): TokenReport {
   const token = attrs(tokenRaw?.data);
@@ -64,7 +76,7 @@ export function buildReport(address: string, tokenRaw: any, poolsRaw: any, holde
   if (ageDays === null) score -= 6;
   score = Math.max(0, Math.min(100, score));
   const verdict = score >= 75 ? 'Safe' : score >= 45 ? 'Caution' : 'Risky';
-  return { address, name, symbol, image: first(tokenInfo.image, tokenInfo.image_url, token.image_url) as string | null, score, verdict,
+  return { address, name, symbol, image: imageUrl(tokenInfo.image, tokenInfo.image_url, token.image_url, token.logo, tokenInfo.logo, tokenInfo.links?.image, primary.base_token?.image_url, primary.quote_token?.image_url), score, verdict,
     price: usd(price), marketCap: usd(marketCap), volume24h: usd(volume), priceChange24h: change, liquidity: usd(liquidity),
     poolsCount: pools.length, ageDays, holdersCount, topHolders, top10Share, liquidityLock:'Unverified', flags, source:'CoinGecko Onchain API', updatedAt:new Date().toISOString() };
 }
